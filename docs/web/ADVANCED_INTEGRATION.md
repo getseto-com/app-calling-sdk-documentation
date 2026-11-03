@@ -9,8 +9,7 @@ This guide covers the full public web SDK surface that integrators can use.
 
 ## Install and runtime requirements
 
-- Install the package with `npm install app-calling-sdk` for module-based apps.
-- Optional plain-browser integration: serve `node_modules/app-calling-sdk/dist/browser/app-calling.min.js` as a static asset and use the global `AppCalling` class.
+- Plain-browser integration: serve `app-calling.min.js` as a static asset and use the global `AppCalling` class.
 - Browser support: WebRTC microphone access, `fetch`, `localStorage`, `crypto.randomUUID`, `AbortSignal.timeout`, Custom Elements, and Shadow DOM
 - App requirement: a Calling JWT returned by your backend. See [AUTH_TOKEN.md](../AUTH_TOKEN.md) for how your backend should obtain it.
 
@@ -72,14 +71,6 @@ await AppCalling.initialize(
 Use the camelCase SDK config keys shown above. They map to the built-in dialog display fields `UserName`, `Designation`, `PhotoUrl`, and `CompanyName`.
 
 All four display fields are optional. Pass only the ones you have, and leave the rest out of `config`.
-
-Module example:
-
-```ts
-import { AppCalling } from 'app-calling-sdk';
-
-const sdk = await AppCalling.initialize({ environment: 'Uat' });
-```
 
 Plain browser example:
 

@@ -23,7 +23,7 @@ This folder contains the public integration guides for the two SDKs in this repo
 
 | SDK | Best for | Guides |
 | --- | --- | --- |
-| Web | Browser applications that use the built-in web calling UI through the npm package or browser bundle | [Getting Started](./docs/web/GETTING_STARTED.md), [Advanced Integration](./docs/web/ADVANCED_INTEGRATION.md) |
+| Web | Browser applications that use the built-in web calling UI through the browser bundle | [Getting Started](./docs/web/GETTING_STARTED.md), [Advanced Integration](./docs/web/ADVANCED_INTEGRATION.md) |
 | Flutter | Flutter applications. The documented path in this repository is Android. | [Getting Started](./docs/flutter/GETTING_STARTED.md), [Advanced Integration](./docs/flutter/ADVANCED_INTEGRATION.md) |
 
 ## Main differences

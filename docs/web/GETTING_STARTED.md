@@ -4,9 +4,8 @@ Use this guide to add the web SDK to a browser application.
 
 ## Before you start
 
-- Choose one integration path:
-  - install `app-calling-sdk` from npm and import `AppCalling` in your app
-  - or serve the browser bundle and use the global `AppCalling` class on a script page
+- Integration path:
+  - Include the browser bundle and use the global `AppCalling` class on a script page
 - Use a browser that supports WebRTC microphone access, `fetch`, `localStorage`, `crypto.randomUUID`, and `AbortSignal.timeout`.
 - Make sure your backend can return a Calling JWT for the current user. See [AUTH_TOKEN.md](../AUTH_TOKEN.md) for how your backend should obtain it.
 
@@ -14,16 +13,7 @@ Use this guide to add the web SDK to a browser application.
 
 Recommended for Angular, React, Vue, Vite, Webpack, and other bundler-based apps:
 
-```sh
-npm install app-calling-sdk
-```
-
-```ts
-import { AppCalling } from 'app-calling-sdk';
-```
-
-If your app does not use a bundler, serve `node_modules/app-calling-sdk/dist/browser/app-calling.min.js`
-as a static asset in your app and use the global `AppCalling` class:
+Serve `app-calling.min.js` as a static asset in your app and use the global `AppCalling` class:
 
 ```html
 <script src="/vendor/app-calling.min.js"></script>

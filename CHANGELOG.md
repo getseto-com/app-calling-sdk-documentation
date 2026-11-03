@@ -1,6 +1,7 @@
 # Changelog
 
 ## v1.6.5 - 2026-11-03
+- 2026-11-03: Documentation corrections.
 - Documentation synchronized with App Calling SDK v1.6.5
 - Flutter documentation
 - Web documentation
