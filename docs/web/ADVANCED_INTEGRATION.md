@@ -10,7 +10,7 @@ This guide covers the full public web SDK surface that integrators can use.
 ## Install and runtime requirements
 
 - Plain-browser integration: serve `app-calling.min.js` as a static asset and use the global `AppCalling` class.
-- Browser support: WebRTC microphone access, `fetch`, `localStorage`, `crypto.randomUUID`, `AbortSignal.timeout`, Custom Elements, and Shadow DOM
+- Browser support includes WebRTC microphone access, `fetch`, `localStorage`, `crypto.randomUUID`, `AbortSignal.timeout`, Custom Elements, and Shadow DOM. Persistent session sharing uses IndexedDB and Web Locks.
 - App requirement: a Calling JWT returned by your backend. See [AUTH_TOKEN.md](../AUTH_TOKEN.md) for how your backend should obtain it.
 
 ## Initialization
@@ -112,8 +112,8 @@ Integration rules:
 
 - Call `initialize()` before any other SDK API.
 - The JWT role must match the activation method you call.
-- `initialize()` can restore a previously saved valid session.
-- Call `deactivate()` on logout to stop presence and prevent automatic restore.
+- `initialize()` can restore a stored session and refresh an expired access JWT. Tabs sharing credentials serialize refresh through Web Locks.
+- Call `deactivate()` on logout to clear stored credentials and request server revocation. A network error means revocation could not be confirmed. See [Calling authentication](../AUTH_TOKEN.md#restoration-incoming-calls-and-logout).
 - Call `dispose()` when your app is removing the SDK completely.
 - The SDK will not replace the active session while a call is in progress.
 

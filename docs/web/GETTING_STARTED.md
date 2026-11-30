@@ -6,7 +6,7 @@ Use this guide to add the web SDK to a browser application.
 
 - Integration path:
   - Include the browser bundle and use the global `AppCalling` class on a script page
-- Use a browser that supports WebRTC microphone access, `fetch`, `localStorage`, `crypto.randomUUID`, and `AbortSignal.timeout`.
+- Use a browser that supports WebRTC microphone access, `fetch`, `localStorage`, `crypto.randomUUID`, and `AbortSignal.timeout`. Cross-tab session restoration also uses IndexedDB and Web Locks.
 - Make sure your backend can return a Calling JWT for the current user. See [AUTH_TOKEN.md](../AUTH_TOKEN.md) for how your backend should obtain it.
 
 ## 1. Install the SDK
@@ -154,7 +154,7 @@ export class CallingService {
 
 ## Notes
 
-- `initialize()` can restore the last valid session if you did not call `deactivate()` before.
+- `initialize()` can restore a refreshable session after access expiry. Use the optional `onTokenRequired` callback to recover after 30 days without a successful refresh. See the [authentication examples](../AUTH_TOKEN.md#recommended-sdk-integration).
 - The built-in UI is created automatically during `initialize()`. There is no public headless mode in the current web SDK.
 - Active admin sessions can receive calls while the browser tab is open in the foreground. The SDK checks for incoming calls and presents its built-in UI; it does not provide background delivery.
 - The SDK attempts to enable the ringtone after admin activation and again after the first user interaction. Browser audio policy can block playback until a click or key press. You can call `AppCalling.instance.enableRingtone()` directly from a user gesture; it returns whether audio was enabled.

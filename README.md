@@ -7,7 +7,7 @@ This folder contains the public integration guides for the two SDKs in this repo
 
 ## Common concepts
 
-- Your app must obtain a Calling JWT from your own backend. The SDKs do not create tokens on the client. See [AUTH_TOKEN.md](./docs/AUTH_TOKEN.md) for the backend token flow.
+- Your app obtains a 60-minute Calling JWT from your backend. The SDKs manage 30-day sliding refresh and can restore persisted sessions. See [Calling authentication](./docs/AUTH_TOKEN.md) for examples, endpoint contracts, and migration.
 - The usual lifecycle is `initialize -> activate -> use calling APIs -> deactivate on logout -> dispose when you no longer need the SDK`.
 - On web, the public surface is the `AppCalling` singleton facade: call `initialize()`, then `activateUser()` or `activateAdmin()`, then use `AppCalling.instance` or the returned SDK object.
 - Use the user activation method for user tokens and the admin activation method for admin tokens.
@@ -16,7 +16,7 @@ This folder contains the public integration guides for the two SDKs in this repo
 
 ## Shared backend guide
 
-- [AUTH_TOKEN.md](./docs/AUTH_TOKEN.md): explains how your backend should exchange `ApiKey` and `ApiSecret` for a Calling JWT, then return that JWT to the frontend for `activateUser()` or `activateAdmin()`.
+- [Calling authentication](./docs/AUTH_TOKEN.md) covers backend JWT issuance, the optional recovery callback, session revocation, and direct API access.
 
 
 ## Choose a guide

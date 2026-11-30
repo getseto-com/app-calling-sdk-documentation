@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.8.0 - 2026-11-30
+- Documentation synchronized with App Calling SDK v1.8.0
+- Flutter documentation
+- Web documentation
+
 ## v1.7.0 - 2026-11-12
 - Documentation synchronized with App Calling SDK v1.7.0
 - Flutter documentation

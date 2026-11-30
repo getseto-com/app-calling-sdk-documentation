@@ -24,7 +24,7 @@ dependencies:
     git:
       url: https://github.com/getseto-com/app-calling-sdk.git
       path: flutter
-      ref: v1.7.0
+      ref: v1.8.0
 
   firebase_core: ^3.0.0
 ```
@@ -149,7 +149,7 @@ Call `dispose()` only when you want to tear down the SDK instance completely.
 
 ## Notes
 
-- `initialize()` can restore the last valid session if you did not call `deactivate()` before.
+- `initialize()` can restore a refreshable session after access expiry, including when Android launches your app from an incoming call. Register the optional `onTokenRequired` callback during initialization to recover after 30 days without a successful refresh. See the [authentication examples](../AUTH_TOKEN.md#recommended-sdk-integration).
 - Built-in UI is the default. Use `UiMode.headless` only when you plan to render your own UI.
 - The current repository documents Android integration. iOS setup is not documented here.
 - Do not add a separate Android notification-permission workflow for the calling SDK. The SDK owns that permission request and suppresses background incoming-call alerting if notifications are unavailable.

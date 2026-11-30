@@ -118,9 +118,9 @@ Integration rules:
 
 - Call `initialize()` before any other SDK API.
 - The JWT role must match the activation method you call.
-- `initialize()` can restore a previously saved valid session.
+- `initialize()` can restore a stored session and refresh an expired access JWT. The incoming-call deadline still applies while authentication is restored.
 - Android notification permission is re-checked from current OS state during activation and on resume before incoming-call alerting is presented.
-- Call `deactivate()` on logout to stop presence and prevent automatic restore.
+- Call `deactivate()` on logout to clear secure storage and request server revocation. A network error means revocation could not be confirmed. See [Calling authentication](../AUTH_TOKEN.md#restoration-incoming-calls-and-logout).
 - Call `dispose()` when your app is removing the SDK completely.
 - The SDK will not replace the active session while a call is in progress.
 
