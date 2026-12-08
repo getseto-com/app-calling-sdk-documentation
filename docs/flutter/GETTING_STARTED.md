@@ -24,9 +24,9 @@ dependencies:
     git:
       url: https://github.com/getseto-com/app-calling-sdk.git
       path: flutter
-      ref: v1.8.0
+      ref: v1.9.0
 
-  firebase_core: ^3.0.0
+  firebase_core: ^4.11.0
 ```
 
 ## 2. Register and initialize the SDK
@@ -122,6 +122,8 @@ await AppCalling.activateAdmin(jwt);
 Use `activateUser()` only with user tokens and `activateAdmin()` only with admin tokens.
 
 If Android notification permission has not already been granted, the SDK requests it immediately during activation. If the user later disables notifications in system settings, the SDK re-checks that state on resume and before presenting incoming-call alerting.
+
+On Android 14 and later, foreground activation can also open full-screen notification settings once per app installation if ordinary notifications are enabled and full-screen access is off. If the user leaves access off or revokes it after the request, Android can still show incoming-call notifications with Accept and Reject actions. To enable full-screen access manually, select the app in Android **Settings → Special app access → Manage full screen intents**. [Android full-screen intent settings](https://source.android.com/docs/core/permissions/fsi-limits#user-permission)
 
 ## 4. Start a call
 

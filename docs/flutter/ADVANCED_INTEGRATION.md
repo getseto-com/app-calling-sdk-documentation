@@ -174,6 +174,26 @@ These streams are available from `AppCalling.instance`:
 | `hasMicPermission()` | `Future<bool>` |
 | `requestMicPermission()` | `Future<bool>` |
 
+## Call status
+
+Call events and history expose `CallStatus`. The SDK reads both backend status names and integer values.
+
+| Backend value | Integer | Flutter enum |
+| --- | ---: | --- |
+| `Initiated` | 0 | `CallStatus.initiated` |
+| `Ringing` | 1 | `CallStatus.ringing` |
+| `InProgress` | 2 | `CallStatus.inProgress` |
+| `Completed` | 3 | `CallStatus.completed` |
+| `Failed` | 4 | `CallStatus.failed` |
+| `Busy` | 5 | `CallStatus.busy` |
+| `NoAnswer` | 6 | `CallStatus.noAnswer` |
+| `Cancelled` | 7 | `CallStatus.cancelled` |
+| `Rejected` | 8 | `CallStatus.rejected` |
+
+`rejected` is terminal and has zero duration. It represents an explicit decline through `rejectCall()` or the Android notification or lock-screen reject action. Ending a pending call with `endCall()`, `deactivate()`, or `dispose()` produces `cancelled`. An unanswered timeout produces `noAnswer`, and ending an accepted call produces `completed`. Headless integrations can use `status.isTerminal` to close their calling screen.
+
+Use `CallStatus.cancelled` and its string value `cancelled` in integrations. The SDK reads legacy `Canceled` status strings and sends `Cancelled` in API status updates.
+
 ## Optional public helpers
 
 - `AppCallingOverlay`: convenience widget that initializes the SDK and activates a user or admin from the widget tree.

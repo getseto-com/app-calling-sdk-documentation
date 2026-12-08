@@ -183,6 +183,26 @@ Call `unsubscribe()` when the listener is no longer needed. `setRingtoneVolume()
 
 Query APIs require `initialize()` and an activated Calling JWT session.
 
+## Call status
+
+Call events and history expose `CallStatus`. The SDK reads both backend status names and integer values.
+
+| Backend value | Integer | Web enum |
+| --- | ---: | --- |
+| `Initiated` | 0 | `CallStatus.Initiated` |
+| `Ringing` | 1 | `CallStatus.Ringing` |
+| `InProgress` | 2 | `CallStatus.InProgress` |
+| `Completed` | 3 | `CallStatus.Completed` |
+| `Failed` | 4 | `CallStatus.Failed` |
+| `Busy` | 5 | `CallStatus.Busy` |
+| `NoAnswer` | 6 | `CallStatus.NoAnswer` |
+| `Cancelled` | 7 | `CallStatus.Cancelled` |
+| `Rejected` | 8 | `CallStatus.Rejected` |
+
+`CallStatus.Rejected` has the string value `'rejected'` and represents an explicit decline by the intended recipient. It is terminal and has zero duration. Ending a pending call with `endCall()`, `deactivate()`, or `dispose()` produces `Cancelled`. An unanswered timeout produces `NoAnswer`, and ending an accepted call produces `Completed`. If your integration renders its own calling UI, include `CallStatus.Rejected` in its terminal status handling.
+
+Use `CallStatus.Cancelled` and its string value `cancelled` in integrations. The SDK reads legacy `Canceled` status strings and sends `Cancelled` in API status updates.
+
 ## Useful public types
 
 - `AppEnvironment`
